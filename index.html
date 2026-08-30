@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vending Healthy Fuel (VHF) — Healthy Snacks for Students in Tucson, AZ</title>
+<meta name="description" content="Vending Healthy Fuel (VHF) is a locally owned and operated Tucson, Arizona vending business bringing fresh, healthy snacks to students at schools, gyms, hospitals, and studios. Host a machine at your location.">
+<style>
+  :root {
+    --bg: #f7f5ef;
+    --surface: #ffffff;
+    --surface-2: #eef5ea;
+    --ink: #1d2b22;
+    --muted: #5c6b5e;
+    --leaf: #3f9d4f;
+    --leaf-dark: #2f7a3c;
+    --leaf-soft: #e4f1e0;
+    --sun: #f2b33d;
+    --berry: #e0536f;
+    --sky: #2f9fb6;
+    --line: rgba(29, 43, 34, 0.12);
+    --rad: 16px;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --display: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(63, 157, 79, 0.22); }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 5vw;
+    background: rgba(247, 245, 239, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    font-family: var(--display);
+    letter-spacing: -0.01em;
+    font-size: 1.05rem;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--leaf), var(--sky));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(63, 157, 79, 0.3);
+  }
+  .brand small {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    display: block;
+    line-height: 1.2;
+  }
+  nav ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    align-items: center;
+  }
+  nav a {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--leaf-dark); }
+  nav .cta {
+    background: var(--leaf);
+    color: #fff !important;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+  }
+  nav .cta:hover { background: var(--leaf-dark); }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 5vw; }
+  section { padding: 96px 0; position: relative; }
+  .sec-head { max-width: 760px; margin-bottom: 46px; }
+  .kicker {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.74rem;
+    color: var(--leaf-dark);
+  }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+  }
+  h2 em { font-style: normal; color: var(--leaf); }
+  .lede { color: var(--muted); font-size: 1.05rem; margin-top: 16px; }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 0 70px;
+    background:
+      radial-gradient(60% 70% at 85% 20%, rgba(47, 159, 182, 0.14), transparent 60%),
+      radial-gradient(50% 60% at 10% 85%, rgba(242, 179, 61, 0.18), transparent 60%),
+      radial-gradient(40% 60% at 70% 80%, rgba(63, 157, 79, 0.12), transparent 60%);
+  }
+  .hero .wrap { width: 100%; }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--leaf-dark);
+    background: var(--leaf-soft);
+    border: 1px solid rgba(63,157,79,0.25);
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .hero-kicker .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 10px rgba(242,179,61,0.8);
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+  }
+  h1 .green { color: var(--leaf); }
+  h1 .sun { color: var(--sun); }
+  .hero-sub {
+    max-width: 640px;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--muted);
+    margin: 22px 0 30px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--leaf); color: #fff; box-shadow: 0 6px 18px rgba(63,157,79,0.32); }
+  .btn-primary:hover { background: var(--leaf-dark); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--leaf); color: var(--leaf-dark); }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .stat .num {
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    color: var(--leaf);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .stat .num.sun { color: var(--sun); }
+  .stat .num.sky { color: var(--sky); }
+  .stat .num.berry { color: var(--berry); }
+  .stat .lbl { margin-top: 8px; font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+
+  /* ---------- Snacks ---------- */
+  .snack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .snack {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 26px 24px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .snack:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(29,43,34,0.1); }
+  .snack .emoji { font-size: 2.6rem; line-height: 1; margin-bottom: 12px; }
+  .snack h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+  .snack p { font-size: 0.86rem; color: var(--muted); }
+  .snack .tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--leaf-dark);
+    background: var(--leaf-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Partners ---------- */
+  .partners {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 46px;
+    align-items: center;
+  }
+  .partner-benefits { display: grid; gap: 14px; }
+  .benefit {
+    display: flex;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .benefit .ico {
+    flex: none;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--leaf-soft);
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+  }
+  .benefit h3 { font-size: 1.02rem; font-weight: 700; }
+  .benefit p { font-size: 0.9rem; color: var(--muted); }
+
+  /* ---------- Steps ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    counter-reset: step;
+  }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 30px 26px;
+    position: relative;
+  }
+  .step .n {
+    font-family: var(--display);
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--sun);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .step p { font-size: 0.92rem; color: var(--muted); }
+
+  /* ---------- TUSD highlight ---------- */
+  .spotlight {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    background: linear-gradient(135deg, var(--leaf), var(--leaf-dark));
+    color: #fff;
+    border-radius: 22px;
+    padding: 46px 44px;
+    margin-top: 96px;
+  }
+  .spotlight .badge-big {
+    flex: none;
+    width: 92px; height: 92px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.16);
+    display: grid;
+    place-items: center;
+    font-size: 2.6rem;
+  }
+  .spotlight h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin-bottom: 10px; }
+  .spotlight p { font-size: 1.02rem; opacity: 0.94; max-width: 640px; }
+  .spotlight .logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .spotlight .logos span {
+    background: rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 46px;
+    align-items: start;
+  }
+  .contact-info {
+    display: grid;
+    gap: 20px;
+  }
+  .c-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .c-card .ico {
+    flex: none;
+    width: 42px; height: 42px;
+    border-radius: 11px;
+    background: var(--leaf-soft);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+  }
+  .c-card .lbl { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .c-card a { color: var(--ink); font-weight: 700; text-decoration: none; font-size: 1.02rem; }
+  .c-card a:hover { color: var(--leaf-dark); }
+  form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 30px;
+    display: grid;
+    gap: 16px;
+  }
+  form label { font-weight: 700; font-size: 0.88rem; }
+  form input, form select, form textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  form input:focus, form select:focus, form textarea:focus {
+    outline: 2px solid var(--leaf);
+    border-color: transparent;
+  }
+  form textarea { resize: vertical; min-height: 100px; }
+  .form-note { font-size: 0.78rem; color: var(--muted); }
+  .form-ok {
+    display: none;
+    background: var(--leaf-soft);
+    color: var(--leaf-dark);
+    border: 1px solid rgba(63,157,79,0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 48px 0 32px;
+    background: var(--surface-2);
+  }
+  .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+  .footer-grid h4 { font-size: 0.86rem; font-weight: 700; margin-bottom: 8px; }
+  .footer-grid a { display: block; color: var(--muted); text-decoration: none; font-size: 0.88rem; padding: 3px 0; }
+  .footer-grid a:hover { color: var(--leaf-dark); }
+  .footer-note {
+    border-top: 1px dashed var(--line);
+    padding-top: 20px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .snack-grid { grid-template-columns: repeat(2, 1fr); }
+    .partners { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .spotlight { flex-direction: column; align-items: flex-start; padding: 34px 28px; }
+    nav ul {
+      position: fixed;
+      top: 66px; left: 0; right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 5vw 26px;
+      gap: 16px;
+      display: none;
+      box-shadow: 0 20px 30px rgba(29,43,34,0.08);
+    }
+    nav ul.open { display: flex; }
+    nav .cta { text-align: center; }
+    .nav-toggle { display: block; }
+  }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: 1fr; }
+    .snack-grid { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">
+    <span class="brand-mark">🌱</span>
+    <span>VHF<small>Vending Healthy Fuel</small></span>
+  </a>
+  <ul id="navlist">
+    <li><a href="#snacks">Snacks</a></li>
+    <li><a href="#locations">Where We Are</a></li>
+    <li><a href="#partners">For Partners</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a class="cta" href="#contact">Get In Touch</a></li>
+  </ul>
+  <button class="nav-toggle" id="navtoggle" aria-label="Menu">☰</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-kicker reveal"><span class="dot"></span>Locally owned &amp; operated · Tucson, Arizona</div>
+    <h1 class="reveal">Healthy <span class="green">fuel</span> for student life — <span class="sun">one vending machine</span> at a time.</h1>
+    <p class="hero-sub reveal">VHF brings fresh, real snacks to the places students live and train — high schools, gyms, studios, and beyond. Better choices, right where they already are.</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="#contact">Host a machine →</a>
+      <a class="btn btn-ghost" href="#snacks">See the snacks</a>
+    </div>
+    <div class="hero-tags reveal">
+      <span class="chip">🏫 TUSD high schools</span>
+      <span class="chip">🏛️ Private schools</span>
+      <span class="chip">💃 Dance academies</span>
+      <span class="chip">🎓 Juijitsu schools</span>
+      <span class="chip">💪 Gyms</span>
+      <span class="chip">🏥 Hospitals</span>
+      <span class="chip">🤸 YMCA</span>
+    </div>
+  </div>
+</header>
+
+<section id="stats">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num">TUSD</div><div class="lbl">Active school district contract</div></div>
+      <div class="stat reveal"><div class="num sun">HS+</div><div class="lbl">High schools served</div></div>
+      <div class="stat reveal"><div class="num sky">7+</div><div class="lbl">Types of locations</div></div>
+      <div class="stat reveal"><div class="num berry">100%</div><div class="lbl">Locally owned &amp; operated</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="snacks">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">What's inside</div>
+      <h2>Real snacks, <em>no junk.</em></h2>
+      <p class="lede">Every machine is stocked with treats students actually want — heat-safe and weather-proof for Arizona, so nothing melts, sours, or goes stale in the machine.</p>
+    </div>
+    <div class="snack-grid">
+      <div class="snack reveal"><div class="emoji">🥜</div><h3>Trail Mix &amp; Nuts</h3><p>Crispy, salty, energy-packed handfuls.</p><span class="tag">Protein</span></div>
+      <div class="snack reveal"><div class="emoji">🌾</div><h3>Granola &amp; Seed Bars</h3><p>Chewy, filling bars made from real whole grains.</p><span class="tag">Fiber</span></div>
+      <div class="snack reveal"><div class="emoji">🍿</div><h3>Popcorn &amp; Crisps</h3><p>Light, crunchy snacks that won't weigh you down.</p><span class="tag">Better Snack</span></div>
+      <div class="snack reveal"><div class="emoji">🥕</div><h3>Veggie Chips</h3><p>Crunchy, colorful chips packed with real vegetables.</p><span class="tag">Heat-Safe</span></div>
+      <div class="snack reveal"><div class="emoji">🍫</div><h3>Dark Chocolate</h3><p>Rich 70%+ cacao — a better treat that's more heat-tolerant.</p><span class="tag">Better Treat</span></div>
+      <div class="snack reveal"><div class="emoji">⚡</div><h3>Healthy Energy Drinks</h3><p>Clean, low-sugar boosts to fuel busy students.</p><span class="tag">Energy</span></div>
+      <div class="snack reveal"><div class="emoji">💧</div><h3>Water &amp; Hydration</h3><p>Hydrating drinks to go with every snack.</p><span class="tag">Hydrate</span></div>
+      <div class="snack reveal"><div class="emoji">🥨</div><h3>More Better Choices</h3><p>Curated options that hit the spot — minus the junk.</p><span class="tag">Curated</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="locations" class="spotlight-wrap">
+  <div class="wrap">
+    <div class="spotlight reveal">
+      <div class="badge-big">🏫</div>
+      <div>
+        <h3>Serving Tucson's students today.</h3>
+        <p>VHF currently holds the contract for the Tucson Unified School District and is live across TUSD high schools and BC Dance Studio — with machines rolling out at private schools, the YMCA, gyms, hospitals, and jiujitsu &amp; dance academies across the region.</p>
+        <div class="logos">
+          <span>Tucson Unified School District</span>
+          <span>Private schools</span>
+          <span>BC Dance Studio</span>
+          <span>YMCA</span>
+          <span>Gyms</span>
+          <span>Hospitals</span>
+          <span>Jiujitsu &amp; Dance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">For partners</div>
+      <h2>Bring better snacking <em>to your space.</em></h2>
+      <p class="lede">Schools, gyms, studios, hospitals and community centers — VHF handles everything so you can offer your students and members a healthy choice.</p>
+    </div>
+    <div class="partners">
+      <div>
+        <div class="partner-benefits">
+          <div class="benefit reveal"><div class="ico">🔌</div><div><h3>We do the work</h3><p>We install, stock, and service the machine. You just host it.</p></div></div>
+          <div class="benefit reveal"><div class="ico">🌿</div><div><h3>Healthy by design</h3><p>Responsible snack options that align with your wellness mission.</p></div></div>
+          <div class="benefit reveal"><div class="ico">🚀</div><div><h3>Zero hassle, real value</h3><p>No overhead, no inventory, no maintenance — just better snacks on site.</p></div></div>
+          <div class="benefit reveal"><div class="ico">🤝</div><div><h3>A local partner</h3><p>Locally owned in Tucson, committed to your community.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="btn btn-primary" style="font-size:1rem; padding:16px 26px;">Request a placement ↓</div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:16px;line-height:1.5;">And a little something for your school or club — we're always happy to give back to the communities that host us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">How it works</div>
+      <h2>Simple from <em>start to snack.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>Pick your location</h3><p>Tell us where you'd like a machine — or we find the perfect spot for yours.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>We place &amp; stock it</h3><p>VHF installs the machine and fills it with healthy, wanted snacks.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>We handle the rest</h3><p>Stocking, servicing, and keeping it fresh — done for you, ongoing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Get in touch</div>
+      <h2>Let's talk <em>healthy fuel.</em></h2>
+      <p class="lede">Questions, placement requests, or partnership ideas — send us a note and we'll get right back to you.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-info">
+        <div class="c-card reveal"><div class="ico">✉️</div><div><div class="lbl">Email</div>        <a href="mailto:info@vendinghealthyfuel.com">info@vendinghealthyfuel.com</a></div></div>
+        <div class="c-card reveal"><div class="ico">📞</div><div><div class="lbl">Phone</div><a href="tel:+15207108264">(520) 710-8264</a></div></div>
+        <div class="c-card reveal"><div class="ico">📍</div><div><div class="lbl">Location</div><span style="font-weight:700">Tucson, Arizona</span></div></div>
+      </div>
+      <form id="contactform" class="reveal" action="https://formspree.io/f/yourFormID" method="POST">
+        <div class="form-ok" id="formok">✅ Thanks! Your message is on its way. We'll reply shortly.</div>
+        <div>
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" placeholder="you@email.com" required>
+        </div>
+        <div>
+          <label for="f-type">I'm interested in…</label>
+          <select id="f-type" name="type">
+            <option>Hosting a machine at my location</option>
+            <option>Placing a machine somewhere</option>
+            <option>A partnership inquiry</option>
+            <option>General question</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" placeholder="Tell us a little about your location or question..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message →</button>
+        <div class="form-note">We reply to every message. No spam, ever.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><span class="brand-mark">🌱</span><span>VHF<small>Vending Healthy Fuel</small></span></div>
+        <p style="color:var(--muted);font-size:0.88rem;max-width:300px">Locally owned and operated vending — bringing healthy fuel to students across Tucson, Arizona.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#snacks">Snacks</a>
+        <a href="#locations">Where We Are</a>
+        <a href="#partners">For Partners</a>
+        <a href="#how">How It Works</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+<a href="mailto:info@vendinghealthyfuel.com">info@vendinghealthyfuel.com</a>
+        <a href="tel:+15207108264">(520) 710-8264</a>
+        <span style="display:block;color:var(--muted);font-size:0.88rem;padding:3px 0">Tucson, Arizona</span>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 Vending Healthy Fuel. All rights reserved.</span>
+      <span>Made with 🌱 in Tucson, AZ</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var toggle = document.getElementById("navtoggle");
+  var list = document.getElementById("navlist");
+  toggle.addEventListener("click", function () {
+    list.classList.toggle("open");
+  });
+  list.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") list.classList.remove("open");
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  var form = document.getElementById("contactform");
+  var ok = document.getElementById("formok");
+  form.addEventListener("submit", function (e) {
+    var data = new FormData(form);
+    if (form.getAttribute("target") === "_blank") { return; }
+    fetch(form.action, { method: "POST", body: data, mode: "no-cors" })
+      .then(function () {
+        form.reset();
+        ok.style.display = "block";
+      })
+      .catch(function () {
+        window.location.href = "mailto:info@vendinghealthyfuel.com?subject=" +
+          encodeURIComponent("VHF website enquiry: " + data.get("name")) +
+          "&body=" + encodeURIComponent(data.get("message"));
+      });
+  });
+})();
+</script>
+
+</body>
+</html>
